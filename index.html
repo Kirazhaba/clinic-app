@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDSUL - Запись на прием</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="images/logo.svg" alt="MEDSUL" class="logo-img">
+        </div>
+    </header>
+
+    <main class="main-layout">
+        <section class="panel booking-panel">
+            <h2 class="panel-title">Записаться на прием</h2>
+            
+            <div class="search-row">
+                <input type="text" id="searchInput" placeholder="Найти врача" class="search-input">
+                <button id="searchBtn" class="btn-search">Найти</button>
+            </div>
+            
+            <div class="filter-row">
+                <span class="filter-label">Специальность:</span>
+                <select id="specialtyFilter" class="filter-select">
+                    <option value="">Все специальности</option>
+                    <option value="Терапевт">Терапевт</option>
+                    <option value="Кардиолог">Кардиолог</option>
+                    <option value="Невролог">Невролог</option>
+                    <option value="ЛОР">ЛОР</option>
+                </select>
+            </div>
+
+            <div id="doctorsList" class="doctors-list">
+                <div class="loader">Загрузка...</div>
+            </div>
+        </section>
+
+        <section class="panel appointments-panel">
+            <h2 class="panel-title">Мои записи</h2>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="upcoming">Предстоящие</button>
+                <button class="tab-btn" data-tab="past">Прошедшие</button>
+            </div>
+
+            <div id="appointmentsList" class="appointments-list">
+                <p class="empty-state">У вас пока нет записей</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h2 id="modalTitle">Запись к врачу</h2>
+            <form id="bookingForm" class="booking-form">
+                <div class="form-group">
+                    <label>Ваше ФИО</label>
+                    <input type="text" id="patientName" required minlength="2">
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="patientPhone" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                <div class="form-group">
+                    <label>Выберите дату</label>
+                    <div id="dateSelector" class="date-selector"></div>
+                </div>
+                <div class="form-group">
+                    <label>Выберите время</label>
+                    <div id="slotsContainer" class="slots-container"></div>
+                </div>
+                <p id="formError" class="error-msg hidden"></p>
+                <button type="submit" class="btn-submit">Записаться</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
